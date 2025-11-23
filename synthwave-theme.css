@@ -1,0 +1,272 @@
+/*
+ * Synthwave Theme CSS
+ * Created: 2025-11-23
+ * Part of themechange-demo repository
+ */
+
+/* Color Palette */
+:root {
+  /* Primary Synthwave Colors */
+  --synthwave-purple-dark: #241b2f;
+  --synthwave-purple-card: #2a1f3d;
+  --synthwave-purple-muted: #3d2f52;
+  --synthwave-cyan: #00ffff;
+  --synthwave-pink: #ff006e;
+  --synthwave-yellow: #ffb700;
+  --synthwave-green: #00ff41;
+
+  /* Extended Palette */
+  --synthwave-blue: #0080ff;
+  --synthwave-purple: #b47ced;
+  --synthwave-red: #ff3838;
+  --synthwave-orange: #ff9500;
+
+  /* Opacity Variants */
+  --synthwave-cyan-10: rgba(0, 255, 255, 0.1);
+  --synthwave-pink-10: rgba(255, 0, 110, 0.1);
+  --synthwave-yellow-5: rgba(255, 183, 0, 0.05);
+
+  /* White/Gray Scale */
+  --white-5: rgba(255, 255, 255, 0.05);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-60: rgba(255, 255, 255, 0.6);
+
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+}
+
+/* Tailwind Custom Classes */
+@layer utilities {
+  /* Background Colors */
+  .bg-synthwave-purple-dark {
+    background-color: var(--synthwave-purple-dark);
+  }
+
+  .bg-synthwave-purple-card {
+    background-color: var(--synthwave-purple-card);
+  }
+
+  .bg-synthwave-purple-muted {
+    background-color: var(--synthwave-purple-muted);
+  }
+
+  /* Text Colors */
+  .text-synthwave-cyan {
+    color: var(--synthwave-cyan);
+  }
+
+  .text-synthwave-pink {
+    color: var(--synthwave-pink);
+  }
+
+  .text-synthwave-yellow {
+    color: var(--synthwave-yellow);
+  }
+
+  /* Border Colors */
+  .border-synthwave-cyan {
+    border-color: var(--synthwave-cyan);
+  }
+
+  .border-synthwave-pink {
+    border-color: var(--synthwave-pink);
+  }
+
+  .border-synthwave-purple-muted {
+    border-color: var(--synthwave-purple-muted);
+  }
+
+  /* Glow Effects */
+  .shadow-glow-primary {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5),
+                0 0 40px rgba(255, 0, 110, 0.3);
+  }
+
+  .shadow-glow-secondary {
+    box-shadow: 0 0 15px rgba(180, 124, 237, 0.5);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-synthwave {
+    background: linear-gradient(135deg,
+      var(--synthwave-cyan) 0%,
+      var(--synthwave-pink) 50%,
+      var(--synthwave-yellow) 100%);
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(180deg,
+      var(--synthwave-purple-dark) 0%,
+      var(--synthwave-purple-card) 100%);
+  }
+}
+
+/* Animation Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.1;
+  }
+  25% {
+    transform: translateY(-30px) translateX(20px) scale(1.1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(20px) translateX(-20px) scale(0.9);
+    opacity: 0.1;
+  }
+  75% {
+    transform: translateY(-20px) translateX(10px) scale(1.05);
+    opacity: 0.12;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(100px, 100px);
+  }
+}
+
+/* Glass Morphism Effects */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-morphism-light {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Hover Transitions */
+.hover-scale {
+  transition: transform 0.3s ease-in-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Typography */
+.font-display {
+  font-family: 'Orbitron', monospace;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Responsive Grid System */
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .grid-2-1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Button Styles */
+.btn-synthwave {
+  background: linear-gradient(135deg, var(--synthwave-cyan), var(--synthwave-pink));
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-synthwave::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent);
+  transition: left 0.7s ease;
+}
+
+.btn-synthwave:hover::before {
+  left: 100%;
+}
+
+.btn-synthwave:hover {
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4),
+              0 4px 15px rgba(255, 0, 110, 0.4);
+  transform: scale(1.02);
+}
+
+/* Card Styles */
+.card-synthwave {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.5s ease;
+}
+
+.card-synthwave:hover {
+  border-color: var(--synthwave-cyan);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Status Indicators */
+.status-online {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
